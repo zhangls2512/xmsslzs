@@ -140,78 +140,44 @@ Page({
     }
   },
   download(e) {
-    var url = e.currentTarget.dataset.url
-    var app = getApp()
-    if (app.globalData.network == 'none') {
-      wx.showToast({
-        title: '无网络',
-        icon: 'error'
-      })
-      return
-    }
-    wx.showLoading({
-      title: '下载中',
-      mask: true
-    })
-    const filepath = wx.env.USER_DATA_PATH + '/' + (url.split('/').pop()).split('?')[0]
-    wx.downloadFile({
-      url: url,
-      enableHttp2: true,
-      enableQuic: true,
-      useHighPerformanceMode: true,
-      enableProfile: false,
-      success(res) {
-        wx.hideLoading()
-        if (res.statusCode == 200) {
-          wx.saveFileToDisk({
-            filePath: res.tempFilePath,
-            success() {
-              wx.showToast({
-                title: '保存成功'
-              })
-            },
-            fail() {
-              const fm = wx.getFileSystemManager()
-              fm.saveFile({
-                tempFilePath: res.tempFilePath,
+    var data = e.currentTarget.dataset
+    const filepath = wx.env.USER_DATA_PATH + '/' + data.name
+    const fs = wx.getFileSystemManager()
+    fs.writeFileSync(filepath, data.value)
+    wx.saveFileToDisk({
+      filePath: filepath,
+      success() {
+        wx.showToast({
+          title: '保存成功'
+        })
+        fs.unlinkSync(filepath)
+      },
+      fail() {
+        wx.showActionSheet({
+          alertText: '将文件',
+          itemList: ['转发到聊天', '添加到微信收藏'],
+          success(res) {
+            if (res.tapIndex == 0) {
+              wx.shareFileMessage({
                 filePath: filepath,
-                success(res) {
-                  const path = res.savedFilePath
-                  wx.showActionSheet({
-                    alertText: '将文件',
-                    itemList: ['转发到聊天', '添加到微信收藏'],
-                    success(res) {
-                      if (res.tapIndex == 0) {
-                        wx.shareFileMessage({
-                          filePath: path,
-                          success() {
-                            fm.removeSavedFile(path)
-                          }
-                        })
-                      }
-                      if (res.tapIndex == 1) {
-                        wx.addFileToFavorites({
-                          filePath: path,
-                          success() {
-                            wx.showToast({
-                              title: '添加成功'
-                            })
-                            fm.removeSavedFile(path)
-                          }
-                        })
-                      }
-                    }
-                  })
+                success() {
+                  fs.unlinkSync(filepath)
                 }
               })
             }
-          })
-        } else {
-          wx.showToast({
-            title: 'HTTP请求失败，错误码：' + res.statusCode,
-            icon: 'none'
-          })
-        }
+            if (res.tapIndex == 1) {
+              wx.addFileToFavorites({
+                filePath: filepath,
+                success() {
+                  wx.showToast({
+                    title: '添加成功'
+                  })
+                  fs.unlinkSync(filepath)
+                }
+              })
+            }
+          }
+        })
       }
     })
   },
