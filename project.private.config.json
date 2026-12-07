@@ -1,6 +1,7 @@
 {
-  "libVersion": "3.18.1",
+  "libVersion": "3.18.2",
   "setting": {
-    "lazyloadPlaceholderEnable": true
+    "lazyloadPlaceholderEnable": true,
+    "useGlassEaselForWxml": true
   }
 }

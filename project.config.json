@@ -9,6 +9,9 @@
     "compileWorklet": true,
     "minified": true,
     "postcss": true,
-    "uglifyFileName": true
+    "uglifyFileName": true,
+    "lessSetting": {
+      "enableLessPlugin": true
+    }
   }
 }
