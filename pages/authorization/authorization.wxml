@@ -36,6 +36,7 @@
           </view>
           <button wx:if='{{item.status=="pending"}}' class='button' type='primary' bindtap='tj' data-url='{{item.url}}'>验证</button>
           <button wx:if='{{item.status=="invalid"}}' class='button' bindtap='reason' data-reason='{{item.error}}'>原因</button>
+          <button wx:if='{{item.status=="pending"}}' class='button' bindtap='testverify' data-url='{{item.url}}'>测试验证</button>
         </view>
       </block>
     </view>

@@ -36,7 +36,7 @@
       </view>
       <view class='a'>备注：{{item.desc}}</view>
       <view class='bpbutton'>
-        <view class='item1' bindtap='tr' data-domains='{{item.domains}}'>填入</view>
+        <view class='item' bindtap='tr' data-domains='{{item.domains}}'>填入</view>
       </view>
     </view>
   </block>

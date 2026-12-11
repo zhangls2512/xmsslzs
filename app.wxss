@@ -70,6 +70,7 @@
 
 .bpbutton {
   display: flex;
+  gap: 10px;
   justify-content: center;
 }
 
@@ -92,8 +93,7 @@
   text-align: center;
 }
 
-.item,
-.item1 {
+.item {
   border: solid rgb(169, 169, 169);
   border-radius: 5px;
   font-size: 16px;
@@ -101,10 +101,6 @@
   padding: 0 5px 5px 5px;
   text-align: center;
   width: auto;
-}
-
-.item {
-  margin-right: 10px;
 }
 
 .tag {

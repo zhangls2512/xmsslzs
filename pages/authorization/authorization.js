@@ -156,6 +156,45 @@ Page({
       showCancel: false
     })
   },
+  testverify(e) {
+    var url = e.currentTarget.dataset.url, that = this;
+    var app = getApp()
+    if (app.globalData.network == 'none') {
+      wx.showToast({
+        title: '无网络',
+        icon: 'error'
+      })
+      return
+    }
+    wx.showLoading({
+      title: '验证中',
+      mask: true
+    })
+    wx.cloud.callFunction({
+      name: 'testVerifySslChallenge',
+      data: {
+        accessToken: wx.getStorageSync('user').accesstoken,
+        orderId: that.data.id,
+        url: url
+      },
+      success(res) {
+        wx.hideLoading()
+        if (res.result.errCode == 0) {
+          wx.showToast({
+            title: res.result.result ? '验证通过' : '验证不通过',
+            icon: res.result.result ? 'success' : 'error'
+          })
+        } else {
+          wx.showModal({
+            title: '接口调用失败',
+            content: '错误码：' + res.result.errCode + '；错误信息：' + res.result.errMsg + '；修复方法：' + res.result.errFix,
+            confirmText: '确定',
+            showCancel: false
+          })
+        }
+      }
+    })
+  },
   stop(e) {
     var url = e.currentTarget.dataset.url, that = this;
     wx.showModal({
