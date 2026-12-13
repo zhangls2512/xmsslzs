@@ -111,7 +111,7 @@
           <label class='weui-label' style='width:6em'>密钥位数</label>
         </view>
         <view class='weui-cell__bd'>
-          <picker range='{{rsakeysizearray}}' bindchange='rsakeysizepicker'>
+          <picker range='{{rsakeysizearray}}' model:value='{{rsakeysizeindex}}' bindchange='rsakeysizepicker'>
             <view class='weui-select'>{{rsakeysize}}</view>
           </picker>
         </view>
@@ -121,7 +121,7 @@
           <label class='weui-label' style='width:6em'>密钥曲线</label>
         </view>
         <view class='weui-cell__bd'>
-          <picker range='{{ecdsakeysizearray}}' bindchange='ecdsakeysizepicker'>
+          <picker range='{{ecdsakeysizearray}}' model:value='{{ecdsakeysizeindex}}' bindchange='ecdsakeysizepicker'>
             <view class='weui-select'>{{ecdsakeysize}}</view>
           </picker>
         </view>
